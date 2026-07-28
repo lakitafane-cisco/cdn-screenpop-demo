@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Assist — Case Context</title>
+<style>
+  :root {
+    --navy: #1B3A5C;
+    --navy-deep: #12283F;
+    --red: #A6192E;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --ink: #1F2530;
+    --muted: #6B7480;
+    --line: #E2E6EC;
+    --ok: #2F7A55;
+    --ok-bg: #E7F4ED;
+    --warn: #B8722A;
+    --warn-bg: #FBF0E3;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .topbar {
+    background: var(--navy-deep);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .topbar .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 600;
+  }
+  .topbar .brand .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red);
+    display: inline-block;
+  }
+  .topbar .tab-label {
+    color: #B9C3CE;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 28px auto;
+    padding: 0 20px 40px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(20,30,45,0.06);
+  }
+  .card-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .caller-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 4px;
+  }
+  .caller-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .priority {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .priority.standard { background: var(--ok-bg); color: var(--ok); }
+  .priority.elevated { background: var(--warn-bg); color: var(--warn); }
+
+  .reason-block {
+    margin: 0;
+    padding: 18px 24px;
+    background: #FAFBFC;
+    border-bottom: 1px solid var(--line);
+  }
+  .reason-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .reason-text {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--ink);
+    border-left: 3px solid var(--red);
+    padding-left: 12px;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .field {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .field:nth-last-child(-n+2) { border-bottom: none; }
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  .field-value {
+    font-size: 14px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .footer-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .footer-note .brandline {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  @media (max-width: 560px) {
+    .field-grid { grid-template-columns: 1fr; }
+    .field:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .field:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> Cardinal Health</div>
+    <div class="tab-label">Screen Pop</div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <p class="caller-name" id="callerName">—</p>
+          <p class="caller-sub" id="phone">—</p>
+        </div>
+        <span class="priority standard" id="priorityPill">Standard</span>
+      </div>
+
+      <div class="reason-block">
+        <p class="reason-label">Reason for call</p>
+        <p class="reason-text" id="reason">—</p>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <p class="field-label">Order number</p>
+          <p class="field-value" id="orderNumber">—</p>
+        </div>
+        <div class="field">
+          <p class="field-label">Account / segment</p>
+          <p class="field-value" id="accountType">—</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      <span class="brandline">Cardinal Health · Customer Assist</span><br>
+      Case context passed from the AI Receptionist at transfer time.
+    </p>
+  </div>
+
+  <script>
+    // Demo fallback values, used when no query-string params are present
+    // (e.g. loading the page directly instead of through a Customer Assist transfer).
+    const demoDefaults = {
+      callerName: "Alex Rivera",
+      phone: "(614) 555-0148",
+      reason: "Billing discrepancy on most recent order",
+      orderNumber: "CH-08841923",
+      accountType: "Supply Chain Services \u2014 Medical",
+      priority: "standard"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+
+    function getParam(key) {
+      return params.get(key) || demoDefaults[key];
+    }
+
+    document.getElementById("callerName").textContent = getParam("callerName");
+    document.getElementById("phone").textContent = getParam("phone");
+    document.getElementById("reason").textContent = getParam("reason");
+    document.getElementById("orderNumber").textContent = getParam("orderNumber");
+    document.getElementById("accountType").textContent = getParam("accountType");
+
+    const priority = (getParam("priority") || "standard").toLowerCase();
+    const pill = document.getElementById("priorityPill");
+    pill.textContent = priority === "elevated" ? "Elevated" : "Standard";
+    pill.className = "priority " + (priority === "elevated" ? "elevated" : "standard");
+  </script>
+
+</body>
+</html>
